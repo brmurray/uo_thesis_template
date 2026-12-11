@@ -1,0 +1,29 @@
+\clearpage
+\chapter{Appendix Title}
+\label{chap:appendix_example}
+
+\graphicspath{ {appendix/img/} }  % relative to the repo root: always build from there
+
+%%%%%%%%%%
+
+% Appendices are plain \include fragments (no \documentclass).  Add one per
+% file, named Appendix_<Name>.tex, and \include it after \appendix in the
+% master.  `just render <Name>` builds one on its own.
+
+\section{Section Title}
+\label{sec:appendix_example_section_title}
+
+Placeholder text.
+
+%%%%%%%%%%
+
+% chapterbib gives every \include'd file its own bibliography: without one the
+% \cite's above would stay undefined.  \thechapter is a letter after \appendix,
+% so the entries come out as [A.1], [A.2], ...
+\CitationPrefix{\thechapter.} %   include the number of the chapter in the bibliography
+\renewcommand\bibname{{References}} %   print "REFERENCES" instead of "BIBLIOGRAPHY"
+\bibliographystyle{IEEEtran}
+\small
+\bibliography{IEEEabrv,biblio}
+\normalsize
+\clearpage

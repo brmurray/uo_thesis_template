@@ -1,0 +1,24 @@
+\clearpage
+\chapter*{Abbreviations and acronyms}
+\addcontentsline{toc}{section}{Abbreviations and acronyms}
+
+%%%%%%%%%%
+
+% Declare every acronym here, once, keeping the list alphabetical by label:
+%   \newacronym{<label>}{<SHORT>}{<Long form>}
+% and use it in the text with \glsxtrshort{<label>} (or \gls{<label>}).
+% Labels must be unique across *all* glossaries, including the Glossary.
+
+\newacronym{ac}{AC}{Alternating Current}
+\newacronym{dc}{DC}{Direct Current}
+
+\begingroup
+\renewcommand*{\glossarysection}[2][]{}
+\renewcommand*{\glossarypreamble}{\glsfindwidesttoplevelname[\currentglossary]\vspace*{-\baselineskip}\vspace*{-\parskip}}
+\setglossarystyle{alttree}
+\printunsrtabbreviations
+\endgroup
+
+%%%%%%%%%%
+
+\clearpage

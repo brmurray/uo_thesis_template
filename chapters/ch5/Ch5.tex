@@ -1,0 +1,25 @@
+\documentclass[PhD_Thesis]{subfiles}
+\begin{document}
+\clearpage
+\chapter{Chapter 5 Title}
+\label{chap:ch5}
+
+\graphicspath{ {chapters/ch5/img/} }  % relative to the repo root: always build from there
+
+%%%%%%%%%%
+
+\section{Section Title}
+\label{sec:ch5_section_title}
+
+Placeholder text.
+
+%%%%%%%%%%
+%%\clearpage
+\CitationPrefix{\thechapter.} %   include the number of the chapter in the bibliography
+\renewcommand\bibname{{References}} %   print "REFERENCES" instead of "BIBLIOGRAPHY"
+\bibliographystyle{IEEEtran}
+\small
+\bibliography{IEEEabrv,biblio}
+\normalsize
+\clearpage
+\end{document}

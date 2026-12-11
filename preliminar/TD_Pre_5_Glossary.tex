@@ -1,0 +1,38 @@
+\clearpage
+\chapter*{Glossary}
+\addcontentsline{toc}{section}{Glossary}
+
+%%%%%%%%%%
+
+% Terms go into the *main* glossary; the `abbreviations' glossary is reserved
+% for TD_Pre_4_Acronyms (\newacronym).  Labels must be unique across *all*
+% glossaries -- if a term shares its natural label with an acronym, give it a
+% suffix (e.g. `pcc-term').  Reusing a label makes \newglossaryentry blow up
+% with a runaway `\glsxtrundefaction' argument.
+% \printunsrtglossary prints the entries in definition order, so keep this list
+% alphabetical by hand.  Use \gls{<label>} in the text to link back to this page.
+
+\newglossaryentry{example-term}{%
+	name={Example Term},
+	description={Definition of the term, with its source.~\cite{example_reference}}%
+}
+
+\begingroup
+\renewcommand*{\glossarysection}[2][]{}
+\renewcommand*{\glossarypreamble}{\vspace*{-\baselineskip}\vspace*{-\parskip}}
+\setglossarystyle{altlist}
+\printunsrtglossary[type=main]
+\endgroup
+
+%%%%%%%%%%
+
+% chapterbib gives every \include'd file its own bibliography: without one the
+% \cite's in the descriptions above would stay undefined.  No \CitationPrefix
+% here -- the front matter has no chapter number, so entries are just [1], [2].
+\renewcommand\bibname{{References}}
+\bibliographystyle{IEEEtran}
+\small
+\bibliography{IEEEabrv,biblio}
+\normalsize
+
+\clearpage

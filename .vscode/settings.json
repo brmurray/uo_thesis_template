@@ -1,0 +1,22 @@
+{
+    // Soft-wrap long LaTeX lines in the editor only. The .tex files on disk are
+    // untouched: a wrapped paragraph is still one physical line, so git diffs
+    // stay one-line-per-sentence and nothing about the build changes.
+    "[latex]": {
+        // "bounded" wraps at whichever is narrower, the window or the column
+        // below -- so lines stay readable on a wide monitor but still reflow
+        // when the editor is split.  Use "on" to always wrap to the window.
+        "editor.wordWrap": "bounded",
+        "editor.wordWrapColumn": 100,
+        // Continuation lines line up with the start of the wrapped line.
+        "editor.wrappingIndent": "same",
+        "editor.rulers": [
+            100
+        ]
+    },
+    "[bibtex]": {
+        "editor.wordWrap": "bounded",
+        "editor.wordWrapColumn": 100,
+        "editor.wrappingIndent": "same"
+    }
+}

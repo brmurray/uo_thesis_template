@@ -1,0 +1,25 @@
+\documentclass[PhD_Thesis]{subfiles}
+\begin{document}
+\clearpage
+\chapter{State of the Art}
+\label{chap:state_of_art}
+
+\graphicspath{ {chapters/ch2/img/} }  % relative to the repo root: always build from there
+
+%%%%%%%%%%
+
+\section{Section Title}
+\label{sec:state_of_art_section_title}
+
+Placeholder text.
+
+%%%%%%%%%%
+%%\clearpage
+\CitationPrefix{\thechapter.} %   include the number of the chapter in the bibliography
+\renewcommand\bibname{{References}} %   print "REFERENCES" instead of "BIBLIOGRAPHY"
+\bibliographystyle{IEEEtran}
+\small
+\bibliography{IEEEabrv,biblio}
+\normalsize
+\clearpage
+\end{document}

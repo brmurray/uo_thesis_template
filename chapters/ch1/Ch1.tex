@@ -1,0 +1,28 @@
+\documentclass[PhD_Thesis]{subfiles}
+\begin{document}
+\clearpage
+\chapter{Introduction}
+\label{chap:introduction}
+
+\graphicspath{ {chapters/ch1/img/} }  % relative to the repo root: always build from there
+
+%%%%%%%%%%
+
+\section{Section Title}
+\label{sec:introduction_section_title}
+
+Placeholder text. Cite references from \texttt{biblio.bib} with their key~\cite{example_reference}.
+
+% Figures go in chapters/ch1/img/ and are included by bare name, e.g.
+%   \includegraphics[width=\linewidth]{my_figure}
+
+%%%%%%%%%%
+%%\clearpage
+\CitationPrefix{\thechapter.} %   include the number of the chapter in the bibliography
+\renewcommand\bibname{{References}} %   print "REFERENCES" instead of "BIBLIOGRAPHY"
+\bibliographystyle{IEEEtran}
+\small
+\bibliography{IEEEabrv,biblio}
+\normalsize
+\clearpage
+\end{document}

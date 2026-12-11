@@ -1,0 +1,372 @@
+%\documentclass[b5paper,12pt,fleqn,twoside,openright]{book}
+\documentclass[b5paper,10pt,twoside,openright,dvipsnames]{book}
+%\documentclass[a4paper,12pt,twoside]{mitthesis}
+
+% Paquetes de grficos
+%\usepackage{pstricks}
+\usepackage{graphicx}
+\usepackage{rotating}
+
+\usepackage{tikz}
+\usepackage{verbatim}
+%\usepackage[active,tightpage]{preview}
+%\PreviewEnvironment{tikzpicture}
+%\setlength\PreviewBorder{5pt}%
+%%%>
+
+\usetikzlibrary{positioning,shapes,shadows,arrows}
+
+
+\usepackage{lscape}
+\usepackage{psfrag}
+\usepackage{longtable}
+\usepackage[table,x11names]{colortbl}
+\definecolor{light-gray}{gray}{0.90}
+%\usepackage[table]{xcolor}
+
+\usepackage{float}
+\usepackage{layout}
+\usepackage{pgfplots}
+% Geber: Not necessary anymore
+%\usepackage{dblfloatfix}    % To enable figures at the bottom of page
+\pgfplotsset{compat=1.16}
+\usepackage{ragged2e} % Use to justify text
+\usepackage{gensymb} % To use symbol of degree
+\usepackage{parcolumns} % Parallel columns in equations and figures
+\usepackage{multicol} % Multicolumn environment
+\usepackage{multirow} % Multirow environment
+\usepackage{bm} % bm package (bold math symbols)
+\usepackage{pdfpages} % Insert PDFs 
+\usepackage{afterpage} % Insert blank pages
+\usepackage{emptypage} % Insert blank pages
+
+\usepackage[b5paper,layout=b5paper]{geometry}
+
+%% B = 176 mm
+%% H = 250 mm
+%% G = 2B/3 = 117.3333 mm
+
+%% B-G = 10/10 = 58.6667 mm
+%% 1/10 = 5.8666 mm
+%% inner = 4/10
+%% top = 5/10
+%% outer = 6/10
+%% bottom = 7/10
+\geometry{
+	paper=a4paper,
+	%paper=b5paper,
+ 	layout=b5paper,
+ 	%centering,
+    inner=26.4mm,         % Inner margin
+    outer=17.6mm,       % Outer margin
+    top=22mm,           % Top margin
+   % top=10mm,           % Top margin AnSG
+   % bottom=20.8mm,        % Bottom margin AnSG
+   bottom=30.8mm,        % Bottom margin
+    %showframe,         % Para ver el margen de impresion
+	includehead,
+	%showcrop = true,
+	layoutvoffset = 23.5mm,
+	layouthoffset = 17mm
+}
+%\geometry{
+%    paper=b5paper,
+%    inner=23.4664mm,         % Inner margin
+%    outer=35.1996mm,         % Outer margin
+%    top=29.3330mm,           % Top margin
+%    bottom=41.0662mm,        % Bottom margin
+%    showframe,         % show how the type block is set on the page
+%	includehead
+%}
+%% Paquetes de formato
+%\usepackage{mathptmx} % Para cambiar el tipo de letra a Times New Roman
+\usepackage{multicol}	% Permite escribir en varias columnas
+%\usepackage[small]{caption} % Para que los pies de figura salgan mas pequeos
+%\usepackage[font=scriptsize,labelfont=bf]{caption} % To make all caption labels small and bold
+\usepackage[font=footnotesize,labelfont=bf]{caption} % To make all caption labels small and bold
+\usepackage{indentfirst} %Para meter sangría en todos los parrafos, incluido el primero despues de una seccion
+
+% figuras dentro de la seccionn actual
+\usepackage[below]{placeins}
+
+%% Configuracion de los encabezados-------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\addtolength{\headwidth}{\marginparsep}
+%\addtolength{\headwidth}{\marginparwidth}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\fancypagestyle{plain}{%
+\fancyhead{} % get rid of headers
+\renewcommand{\headrulewidth}{0pt} % and the line
+}
+
+% Paquetes de idiomas
+%\usepackage [ansinew] {inputenc} % Windows: ansinew -- Unix: latin1
+\usepackage[utf8]{inputenc}
+
+% Paquetes de símbolos
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{amsbsy}
+\usepackage{amsmath}
+\usepackage{mathtools}
+%\usepackage{subfigure}
+
+% Paquete para crear las referencias en el documento PDF (quitar para la versin impresa)
+\usepackage{xr-hyper}  % must be loaded *before* hyperref (see \externaldocument below)
+\usepackage{zref-abspage,zref-user}  % absolute page numbers, used by `just extract_toc`
+\usepackage[psdextra]{hyperref}
+\hypersetup{
+	%hyperfigures = true,	%Para que las referencias a fig vayan en color
+    colorlinks = true,
+    anchorcolor = .,
+    	linkcolor = .,	
+    citecolor = {blue},
+    urlcolor = .,
+}
+%\usepackage[hidelinks]{hyperref}
+
+% Paquete para controlar espacio entre lineas
+\usepackage{setspace}
+% To include the use if ssmall size
+\usepackage{moresize}
+% Paquete para introducir URLs
+\usepackage{url}
+
+\usepackage{epstopdf}
+%\usepackage{units}
+% enumitem supersedes the enumerate package; shortlabels keeps the [(a)] syntax available
+\usepackage[shortlabels]{enumitem}
+\usepackage{xfrac} 
+%\usepackage[export]{adjustbox}% http://ctan.org/pkg/adjustbox
+
+% Aade espacio entre prrafos
+\setlength{\parskip}{1ex plus 0.5ex minus 0.2ex}
+
+% Lists should not inherit the paragraph skip above: keep them tight
+\setlist{itemsep=0pt, parsep=0pt, topsep=2pt, partopsep=0pt}
+
+%% Comando para el correcto espaciado de las subfiguras
+\newcommand{\goodgap}{%
+\hspace{\subfigtopskip}%
+\hspace{\subfigbottomskip}}
+
+% Comando para comentarios
+%\newcommand{\comentario}[1]{\marginpar{\footnotesize {#1}}}
+\newcommand{\comentario}[1]{} %Desactiva los comentarios
+
+% comando para esquema
+\newcommand{\schem}[1]{\table*{#1}}
+% Para incluir mas niveles debajo de \subsubsection
+\usepackage{titlesec}
+%%%%%%%%%%%%%%%%%%%%%%%%
+\titleformat{\paragraph}
+{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{secnumdepth}{5}
+\setcounter{MaxMatrixCols}{20} 
+
+\usepackage{multirow}
+\usepackage{colortbl} %Colour in the tables
+\usepackage{booktabs}
+
+\usepackage{hyphenat}
+\hyphenation{}
+\usepackage[sectionbib]{chapterbib}
+%\setlength{\bibsep}{0.0pt}
+%\usepackage{chapterbib}
+\usepackage{cite}
+
+\usepackage{IEEEtrantools}
+
+%\usepackage{pstricks}
+\usepackage{array}
+%% tabular
+\usepackage{calc}
+%\newcolumntype{C}[1]{>{\centering}m{#1\columnwidth-2\tabcolsep-2\arrayrulewidth}}
+
+\usepackage{siunitx}
+\DeclareSIUnit{\bit}{b}
+
+\usepackage{upgreek}
+\usepackage{textgreek}
+
+\usepackage{steinmetz}  % Complex numbers in polar form
+
+\newcommand{\matrixvphantomsimple}{\vphantom{{A^A_g}^A_g}}  % vphantom for matrices
+\newcommand{\matrixvphantomdouble}{\vphantom{\dfrac{A^A_g}{A^A_g}}}  % vphantom for matrices
+
+\usepackage{cancel}  % Package for canceling expressions
+
+% Figures live in each chapter's own img/ directory; every chapter sets its
+% own \graphicspath (relative to the repo root) after \chapter{...}.
+\pdfsuppresswarningpagegroup=1  % Remove multiple pdfs warning
+
+\usepackage{subfiles}
+% When a chapter is compiled on its own (`just render ch1`), the labels defined
+% in the other chapters are unknown and every cross-chapter \ref would print
+% "??".  Reuse the .aux of the last full-thesis build so those references keep
+% their numbers.  Harmless if the file is missing: the refs simply fall back
+% to "??" again.
+\ifSubfilesClassLoaded{%
+	\externaldocument{_rendered/PhD_Thesis}%
+	% The chapter's own labels are now defined twice (locally and via the
+	% imported .aux).  The local ones win, so the resulting warnings are noise.
+	\usepackage{silence}%
+	\WarningFilter{latex}{Label `}%
+	\WarningFilter{latex}{There were multiply-defined labels}%
+}{}
+
+% subfiles patches \bibliography so each .bib name is prefixed with the
+% subfile's own directory -- a chapter's \bibliography{IEEEabrv,biblio} would
+% land in the .aux as \bibdata{chapters/ch2/IEEEabrv,chapters/ch2/biblio} and
+% bibtex would not find it.  Both .bib files live at the repo root and every
+% build runs from there (same convention as \graphicspath), so restore the
+% unpatched \bibliography and let the names stay relative to the root.
+\makeatletter
+\let\bibliography\subfiles@bibliography
+\makeatother
+
+\usepackage[record,abbreviations,symbols]{glossaries-extra}
+\setabbreviationstyle{short}
+\setabbreviationstyle[acronym]{short}
+\glssetcategoryattribute{acronym}{glossdesc}{title}
+\MFUhyphentrue
+\MFUnocap{for}
+\MFUnocap{of}
+\MFUnocap{to}
+
+%% Añadido por Carlos
+\usepackage{wasysym}[nointegrals]
+\usepackage{tabularx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}}
+
+%%
+\usepackage[caption=false,font=footnotesize,labelfon
+t=sf,textfont=sf]{subfig}
+%\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{breqn}
+\usetikzlibrary{external}
+\usetikzlibrary{shapes,arrows,chains,positioning}
+\tikzexternalize[prefix=tikz/]
+
+% \tikzset{%
+%     external/system call={cd .. && pdflatex \tikzexternalcheckshellescape --halt-on-error --interaction=batchmode --output-directory=./build --jobname "\image" "\texsource"},
+%     /pgf/images/include external/.code={%
+%         \includegraphics{build/#1}%
+%     },
+% }
+% Two-line subheader printed under the "Contents" title of the table of
+% contents. \toctitlesubheader is injected between the title and the first
+% entry by patching \tableofcontents; edit the macros below to change it.
+\usepackage{etoolbox}
+\makeatletter
+% Edit these two to your own title and initials.
+\newcommand{\thesistitle}{Thesis: Title of the Thesis}
+\newcommand{\thesisauthorinitials}{ABC}
+\newcommand{\thesisbuilddate}{\number\day\space
+  \ifcase\month\or January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi
+  \space\number\year}
+\newcommand{\toctitlesubheader}{%
+  \begingroup
+    \parindent\z@ \raggedright
+    \vspace{-1.5\baselineskip}%
+    {\large\normalfont\itshape
+      \thesistitle\par
+      \thesisauthorinitials{} \textbar{} \thesisbuilddate\par}%
+    \vspace{1.5\baselineskip}%
+  \endgroup}
+\patchcmd{\tableofcontents}{\@starttoc{toc}}{\toctitlesubheader\@starttoc{toc}}
+  {}{\PackageWarning{thesis}{Could not patch \string\tableofcontents\space to add the subheader}}
+\makeatother
+
+%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+%                        Documento
+%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+\begin{document}
+\sloppy
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagenumbering{Roman} 
+
+% ***Pagina de titulo***
+% \includepdf{portada/TD_Carlos_Portada_frontal.pdf}
+\input{portada/TD_Portada_1_eng}
+\input{portada/TD_Portada_1_esp}
+\input{portada/TD_Portada_2_eng}
+\input{portada/TD_Portada_3_esp}
+
+% %***FIN PAGINA INICIAL*** 
+% \thispagestyle{empty} \cleardoublepage  % Se borra la cara de atras de la portada
+
+% % Dedication Page                                                           % 
+\thispagestyle{empty} 
+\newenvironment{dedication} 
+{\cleardoublepage \thispagestyle{empty} \vspace*{\stretch{1}} \begin{flushright} \em} 
+	{\end{flushright} \vspace*{\stretch{3}} \clearpage} 
+
+\begin{dedication} 
+Dedication text.\\
+\end{dedication} 
+% % \cleardoublepage generates one blank page for the next 'Abstract' 
+% to be on an odd page. 
+\thispagestyle{empty} \cleardoublepage 
+%---------------------
+
+\include{preliminar/TD_Pre_1_Agradecimientos}
+\include{preliminar/TD_Pre_2_Resumen}
+\include{preliminar/TD_Pre_3_Abstract}
+\include{preliminar/TD_Pre_4_Acronyms}
+\include{preliminar/TD_Pre_5_Glossary}
+
+
+\setcounter{tocdepth}{4}
+% The two \zlabel's record the absolute (physical) page numbers of the first and
+% last page of the table of contents; `just extract_toc` reads them from the
+% .aux file to slice those pages out of the rendered thesis.
+\cleardoublepage\zlabel{toc:start}%
+\tableofcontents
+\zlabel{toc:end}%
+\clearpage{\thispagestyle{empty}\cleardoublepage} % Para borrar lo de atras
+\setcounter{page}{1}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Chapter 1: Introduction
+\subfileinclude{chapters/ch1/Ch1}
+
+% Chapter 2: State of the Art
+\subfileinclude{chapters/ch2/Ch2}
+
+% Chapter 3
+\subfileinclude{chapters/ch3/Ch3}
+
+% Chapter 4
+\subfileinclude{chapters/ch4/Ch4}
+
+% Chapter 5
+\subfileinclude{chapters/ch5/Ch5}
+
+% Chapter 6
+\subfileinclude{chapters/ch6/Ch6}
+
+% Chapter 7: Conclusions
+\subfileinclude{chapters/ch7/Ch7}
+
+
+\appendix
+\include{appendix/Appendix_Example}
+\include{appendix/Appendix_Papers}
+\thispagestyle{empty}\mbox{}
+%\includepdf{portada/Portada_Final/Back.pdf}~
+% \includepdf{portada/TD_Carlos_Portada_trasera.pdf}
+\end{document}
